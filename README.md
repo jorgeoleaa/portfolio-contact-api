@@ -53,7 +53,7 @@ $env:JAVA_TOOL_OPTIONS = "-Djdk.net.unixdomain.tmpdir=C:\Users\Public"
 
 `GET /actuator/health` is the only other path. The website can call it to wake the server up.
 
-The field rules are the same as in `src/lib/contact/schema.ts` of the website. `src/test/resources/contact-cases.json` checks them and is meant to be copied to the website's tests.
+The field rules are the same as in `src/lib/contact/schema.ts` of the website. `src/test/resources/contact-cases.json` checks them. The website has an exact copy in `tests/contact-cases.json`: change both together.
 
 ## Order of the checks
 
