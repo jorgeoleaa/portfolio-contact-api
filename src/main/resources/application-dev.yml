@@ -1,0 +1,7 @@
+# Local development: messages go to the log and Turnstile uses the public test key of Cloudflare.
+contact:
+  allowed-origins: http://localhost:4321
+  turnstile:
+    secret: 1x0000000000000000000000000000000AA
+    hostnames: localhost
+    allow-test-secret: true

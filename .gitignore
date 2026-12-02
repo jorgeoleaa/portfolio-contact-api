@@ -1,0 +1,13 @@
+# Build output
+target/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Local tooling
+.idea/
+*.iml
+.vscode/
+*.log

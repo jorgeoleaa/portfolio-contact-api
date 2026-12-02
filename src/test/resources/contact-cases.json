@@ -1,0 +1,27 @@
+[
+  { "case": "valid", "change": {}, "errors": {} },
+  {
+    "case": "everything empty",
+    "change": { "name": "", "email": "", "reason": "", "message": "" },
+    "errors": { "name": "required", "email": "required", "reason": "required", "message": "required" }
+  },
+  { "case": "name at the limit", "change": { "name": { "repeat": 100 } }, "errors": {} },
+  { "case": "name too long", "change": { "name": { "repeat": 101 } }, "errors": { "name": "tooLong" } },
+  { "case": "email without at", "change": { "email": "ada.example.com" }, "errors": { "email": "email" } },
+  { "case": "email without dot", "change": { "email": "ada@example" }, "errors": { "email": "email" } },
+  { "case": "email with space", "change": { "email": "a da@example.com" }, "errors": { "email": "email" } },
+  { "case": "email with two ats", "change": { "email": "a@b@example.com" }, "errors": { "email": "email" } },
+  { "case": "email with line break", "change": { "email": "ada@example.com\nBcc:x@example.com" }, "errors": { "email": "email" } },
+  { "case": "email with subdomain and tag", "change": { "email": "ada+web@mail.example.co.uk" }, "errors": {} },
+  { "case": "email too long", "change": { "email": { "repeat": 255 } }, "errors": { "email": "tooLong" } },
+  { "case": "email long but not over the limit", "change": { "email": { "repeat": 254 } }, "errors": { "email": "email" } },
+  { "case": "unknown reason", "change": { "reason": "spam" }, "errors": { "reason": "required" } },
+  { "case": "reason in capitals", "change": { "reason": "JOB" }, "errors": { "reason": "required" } },
+  { "case": "reason project", "change": { "reason": "project" }, "errors": {} },
+  { "case": "reason other", "change": { "reason": "other" }, "errors": {} },
+  { "case": "message too short", "change": { "message": { "repeat": 19 } }, "errors": { "message": "tooShort" } },
+  { "case": "message at the minimum", "change": { "message": { "repeat": 20 } }, "errors": {} },
+  { "case": "message at the maximum", "change": { "message": { "repeat": 2000 } }, "errors": {} },
+  { "case": "message too long", "change": { "message": { "repeat": 2001 } }, "errors": { "message": "tooLong" } },
+  { "case": "emoji count as two", "change": { "message": "😀😀😀😀😀😀😀😀😀😀" }, "errors": {} }
+]

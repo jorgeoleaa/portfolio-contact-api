@@ -1,0 +1,47 @@
+spring:
+  application:
+    name: portfolio-contact-api
+  config:
+    # Local secrets. In production they are real environment variables.
+    import: optional:file:.env[.properties]
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+
+server:
+  port: ${PORT:8080}
+  # ClientIpResolver reads X-Forwarded-For. Nothing else may trust it.
+  forward-headers-strategy: none
+  tomcat:
+    connection-timeout: 5s
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+
+contact:
+  # Exact origins separated by commas, such as https://example.pages.dev
+  allowed-origins: ${ALLOWED_ORIGINS:}
+  mail:
+    base-url: https://api.resend.com
+    api-key: ${RESEND_API_KEY:}
+    from: ${CONTACT_FROM:onboarding@resend.dev}
+    to: ${CONTACT_TO:}
+  turnstile:
+    base-url: https://challenges.cloudflare.com
+    secret: ${TURNSTILE_SECRET_KEY:}
+    hostnames: ${TURNSTILE_HOSTNAMES:}
+    action: contact
+    allow-test-secret: false
+  rate-limit:
+    # Proxies in front of the app that append to X-Forwarded-For. Check it on each host: too high
+    # lets visitors forge their address, too low makes all of them share one limit.
+    trusted-proxies: ${TRUSTED_PROXIES:0}
+    per-ten-minutes: 5
+    per-day: 20
+    mails-per-day: 50
